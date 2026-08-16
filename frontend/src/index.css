@@ -1,0 +1,1036 @@
+html, body, #root {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+    scroll-snap-type: y mandatory; 
+}
+
+body {
+  scroll-snap-type: y mandatory;
+}
+
+.home-page {
+    width: 100%;
+}
+
+/* ==========================================================================
+        HEADER
+   ========================================================================== */
+
+header {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(8, 1fr);
+    margin: 0 auto;
+    padding: 0;
+    height: 450px;
+    width: 100%;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+}
+
+.down-header {
+    display: flex;
+    font-size: 55px; 
+    font-weight: bold;
+    color: white;
+    text-shadow: 0px 3px 6px rgba(0, 0, 0, 0.8);
+    text-align: center;
+    grid-column: 1 / 3;
+    grid-row: 5 / 6; 
+    justify-self: center;
+    align-items: center;
+    opacity: 0; 
+    animation: slideDown 1.2s ease-out forwards;
+}
+
+.right-header {
+    display: flex;
+    font-size: 24px; 
+    font-style: italic;
+    color: #f1eff4; 
+    text-shadow: 0px 2px 4px rgba(0, 0, 0, 0.8);
+    grid-column: 1 / 3;
+    grid-row: 6 / 7;
+    justify-self: center;
+    align-items: center;
+    opacity: 0; 
+    animation: slideLeft 1.2s ease-out 0.5s forwards;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-50px); 
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);    
+    }
+}
+
+@keyframes slideLeft {
+    from {
+        opacity: 0;
+        transform: translateX(60px);  
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);     
+    }
+}
+
+/* ==========================================================================
+     NAV
+   ========================================================================== */
+
+nav {
+    position: relative;
+    padding: 10px 0px;
+    width: 100%;
+    background-image: linear-gradient(to right, rgba(17, 8, 13, 1) 0%, #c7a9d5ee 50%, rgba(17, 8, 13, 1) 100%);
+}
+
+nav ul {
+    display: flex;
+    justify-content: start;
+    align-items: center;
+    list-style: none;
+    padding: 0;
+    width: 85%; 
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+nav ul li {
+    margin: 0 10px;
+    position: relative;
+}
+
+/* JAVÍTÁS: A linkek (.nav-menu li a) ÉS a kikapcsolt gombok (.nav-disabled) ugyanazt a designt kapják */
+nav ul li a,
+nav ul li .nav-disabled {
+    display: block;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 500;
+    color: #11080d;
+    background-color: rgba(255, 255, 255, 0.9); 
+    padding: 10px 22px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+}
+
+/* JAVÍTÁS: A hover hatás és az aktív háttér a kikapcsolt gombokra is érvényes, ha rávisszük az egeret */
+nav ul li a:hover,
+nav ul li a.active,
+nav ul li .nav-disabled:hover { 
+    background-color: rgb(87, 66, 78);
+    color: #f1eff4;
+    cursor: default; 
+}
+
+nav ul li .dropdown-webshop {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: rgb(87, 66, 78);
+    width: 200px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
+    padding: 8px 0;
+    margin-top: 5px;
+    z-index: 10;
+}
+
+nav ul li .dropdown-webshop li {
+    margin: 0;
+}
+
+nav ul li .dropdown-webshop li a {
+    background-color: transparent;
+    color: #f1eff4;
+    padding: 10px 20px;
+    border-radius: 0;
+}
+
+nav ul li .dropdown-webshop li a:hover {
+    background-color: rgb(60, 57, 63);
+    color: white;
+}
+
+nav ul li.dropdown:hover .dropdown-webshop {
+    display: block;
+}
+
+nav ul li.flex-right {
+    margin-left: auto;
+}
+
+/* ==========================================================================
+      HAMBURGER
+   ========================================================================== */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    justify-content: space-around;
+    width: 30px;
+    height: 25px;
+    cursor: pointer;
+    z-index: 1001; 
+}
+
+.hamburger span {
+    display: block;
+    height: 3px;
+    width: 100%;
+    background-color: white; 
+    border-radius: 3px;
+    transition: all 0.3s ease;
+}
+
+#menu-toggle {
+    display: none;
+}
+
+#menu-toggle:checked ~ .hamburger span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+}
+#menu-toggle:checked ~ .hamburger span:nth-child(2) {
+    opacity: 0;
+}
+#menu-toggle:checked ~ .hamburger span:nth-child(3) {
+    transform: rotate(-45deg) translate(5px, -5px);
+}
+
+.nav-menu {
+    transition: transform 0.3s ease-in-out;
+}
+
+/* ==========================================================================
+      MOBIL NÉZET (768px-től lefelé)
+   ========================================================================== */
+@media (max-width: 768px) {
+    header {
+        height: 350px; 
+    }
+    .down-header { font-size: 38px; grid-column: 1 / 5; }
+    .right-header { font-size: 18px; grid-column: 1 / 5; }
+
+    .hamburger {
+        display: flex;
+        position: fixed; 
+        top: 15px;
+        right: 20px;
+    } 
+  
+    .nav-menu {
+        position: fixed;
+        top: 0;
+        right: 0;
+        width: 250px;      
+        height: 100vh;      
+        background-color: rgb(87, 66, 78); 
+        z-index: 999;      
+        
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start; 
+        align-items: center; 
+        padding-top: 80px;          
+        gap: 25px;
+        box-shadow: -5px 0 15px rgba(0, 0, 0, 0.2);
+        transform: translateX(100%);
+    }
+
+    #menu-toggle:checked ~ .nav-menu {
+        transform: translateX(0);
+    }
+
+    nav ul {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+        padding: 0;
+        margin: 0;
+    }
+
+    nav ul li {
+        margin: 8px 0;
+        width: 90%;
+        list-style: none;
+    }
+
+    /* JAVÍTÁS: Mobilon a .nav-disabled is megkapja a teljes szélességet és középre zárást */
+    nav ul li a,
+    nav ul li .nav-disabled {
+        display: block;
+        text-align: center;
+        width: 100%;
+    }
+
+    nav ul li.flex-right {
+        margin-left: 0; 
+    }
+
+    nav ul li .dropdown-webshop {
+        position: static;
+        background-color: rgba(255, 255, 255, 0.1);
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease-in-out;
+        margin: 5px auto 0 auto;
+        width: 100%;
+    }
+
+    nav ul li.dropdown:hover .dropdown-webshop {
+        max-height: 500px;
+    }
+}
+
+/* ==========================================================================
+        TEXT BLOCKS
+   ========================================================================== */
+
+.text-block {
+    width: 100%;
+    height: 650px;
+    padding: 0; 
+    background-color: #c7a9d5ee; 
+    text-align: center;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    scroll-snap-align: start;
+}
+
+.text-content {
+    width: 45%; 
+    max-width: 800px; 
+    margin: 0 auto;    
+}
+
+.text-content h1, 
+.text-content h2 {
+    font-size: 38px;
+    font-weight: 700;
+    color: #11080d; 
+    margin-bottom: 35px; 
+    letter-spacing: 1px;
+    text-transform: uppercase; 
+}
+
+.text-content p {
+    font-size: 19px;
+    line-height: 2; 
+    color: #3c393f;
+    margin-bottom: 30px;
+}
+
+.text-content p:last-child {
+    margin-bottom: 0;
+}
+/* ==========================================================================
+     IMAGE BLOCKS
+   ========================================================================== */
+.image-block {
+    width: 100%;
+    height: 650px; 
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed; 
+    scroll-snap-align: start;
+}
+
+.image-block1 {
+    background-image: url('/index/image-block1.jpg');
+}
+
+.image-block2 {
+    background-image: url('/index/image-block2.jpg');
+}
+
+.image-block3 {
+    background-image: url('/index/image-block3.jpg');
+}
+
+@media (max-width: 768px) {
+    .text-block {
+        padding: 20px; 
+        height: 100vh;
+    }
+    .text-content {
+        width: 100%; 
+    }
+    .image-block {
+        height: 100vh;
+        background-attachment: scroll; 
+    }
+}
+
+/* ==========================================================================
+     FOOTER STYLES
+   ========================================================================== */
+footer {
+    width: 100%;
+    background-image: linear-gradient(to right, rgba(17, 8, 13, 1) 0%, #c7a9d5ee 50%, rgba(17, 8, 13, 1) 100%);
+    color: #f1eff4;
+    padding: 40px 0 20px 0;
+    font-family: sans-serif;
+    scroll-snap-align: start; 
+}
+
+.footer-content {
+    width: 85%;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.footer-section, 
+.footer-section-contact {
+    flex: 1;
+    min-width: 250px;
+    margin: 0 auto;
+    background: transparent; 
+    padding: 15px;
+    box-sizing: border-box;
+    
+   
+    display: flex;
+    flex-direction: column;
+    align-items: center;    
+    text-align: center;     
+    
+    text-shadow: 0px 2px 4px rgba(11, 4, 8, 0.95), 
+                 0px 4px 10px rgba(11, 4, 8, 0.5); 
+}
+
+.footer-section h3,
+.footer-section-contact h3 {
+    font-size: 20px;
+    margin-top: 0;
+    margin-bottom: 15px;
+    color: #ffffff; 
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Bekezdések és elérhetőségek stílusa */
+.footer-section p,
+.footer-section-contact p {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #f1eff4; 
+    margin: 8px 0;
+}
+
+/* Alsó szerzői jogi rész */
+.footer-bottom {
+    text-align: center;
+    margin-top: 30px;
+    padding-top: 15px;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    font-size: 14px;
+    color: #f1eff4;
+    text-shadow: 0px 2px 4px rgba(11, 4, 8, 0.95);
+}
+
+/* ==========================================================================
+     FOOTER RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+
+/* 961px ALATT: Szigorúan egymás alá rendezés */
+@media (max-width: 961px) {
+    .footer-content {
+        flex-direction: column; 
+        align-items: center;
+        gap: 20px;
+    }
+    
+    .footer-section, 
+    .footer-section-contact {
+        width: 100%;
+        max-width: 450px; 
+    }
+}
+
+@media (max-width: 768px) {
+    footer {
+        padding: 30px 0 15px 0;
+    }
+    .footer-content {
+        width: 90%;
+    }
+}
+
+/* ==========================================================================
+     WEBSHOP STYLES
+   ========================================================================== */
+.webshop-container {
+    width: 85%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 60px 0;
+    font-family: sans-serif;
+    min-height: 80vh;
+}
+
+.webshop-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+    border-bottom: 2px solid #e2c0f2ee;
+    padding-bottom: 15px;
+}
+
+.webshop-header h2 {
+    color: #11080d;
+    font-size: 32px;
+    text-transform: uppercase;
+}
+
+.cart-summary {
+    background-color: rgb(87, 66, 78);
+    color: #f1eff4;
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-size: 16px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* The Grid System for Products */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.product-card {
+    background-color: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+}
+
+.product-image-wrapper {
+    width: 100%;
+    height: 250px;
+    overflow: hidden;
+}
+
+.product-image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.product-card:hover .product-image-wrapper img {
+    transform: scale(1.05);
+}
+
+.product-info {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.product-info h3 {
+    font-size: 20px;
+    color: #11080d;
+    margin: 0 0 10px 0;
+}
+
+.product-info p {
+    font-size: 14px;
+    color: #666;
+    line-height: 1.5;
+    margin: 0 0 20px 0;
+    flex-grow: 1;
+}
+
+.product-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto;
+}
+
+.product-price {
+    font-size: 18px;
+    font-weight: 700;
+    color: #11080d;
+}
+
+.add-to-cart-btn {
+    background-color: #e2c0f2ee;
+    color: #11080d;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.add-to-cart-btn:hover {
+    background-color: rgb(87, 66, 78);
+    color: #f1eff4;
+}
+
+@media (max-width: 768px) {
+    .webshop-header {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+    .product-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* ==========================================================================
+      CART STYLES 
+   ========================================================================== */
+
+.cart-list {
+    display: flex; 
+    flex-direction: column; 
+    gap: 20px; /* Nagyobb távolság a sorok között */
+    margin-bottom: 40px;
+}
+
+/* Egy teljes sor a kosárban: Szélesebb oszlopok, szellősebb elrendezés! */
+.cart-item {
+    display: grid;
+    /* Megnöveltük az árak oszlopát 160px-re, és nagyobb (40px) lett a gap a gombok között */
+    grid-template-columns: 2fr auto 160px auto;
+    align-items: center; 
+    background-color: #fff; 
+    padding: 20px 30px; /* Több belső hely a kártyának */
+    border-radius: 12px; 
+    box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+    gap: 40px; /* 🔥 Sokkal elszórtabbak lesznek az oszlopok egymástól */
+}
+
+.cart-item-info {
+    display: flex; 
+    align-items: center; 
+    gap: 25px;
+    justify-content: flex-start;
+}
+
+.cart-item-image {
+    width: 80px; 
+    height: 80px; 
+    object-fit: cover; 
+    border-radius: 8px;
+    flex-shrink: 0;
+}
+
+.cart-item-name {
+    margin: 0 0 6px 0; 
+    color: #11080d;
+    font-size: 1.2rem;
+}
+
+/* 🔥 ÚJ: A leírás stílusa a kosárban */
+.cart-item-description {
+    margin: 0 0 8px 0;
+    color: #666;
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+.cart-item-price {
+    color: #888; 
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+
+.cart-quantity-control {
+    display: flex; 
+    align-items: center; 
+    gap: 12px;
+}
+
+.cart-btn-qty {
+    padding: 5px 12px; 
+    border-radius: 6px; 
+    border: 1px solid #ccc; 
+    cursor: pointer; 
+    background-color: #f1eff4;
+    font-weight: bold;
+}
+
+/* Az árat tartalmazó doboz */
+.cart-item-total {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end; 
+    width: 100%;
+}
+
+/* Részösszeg szövege: white-space szabályozással, hogy az € biztosan NE ugorjon új sorba! */
+.cart-subtotal-price {
+    font-size: 19px; 
+    font-weight: 700; 
+    color: #11080d; 
+    text-align: right;
+    white-space: nowrap; /* 🔥 Megtiltja, hogy az € jel a szám alá ugorjon */
+}
+
+/* ✕ Törlés gomb a sor legvégén - kapott egy kis extra távolságot balról */
+.cart-btn-delete {
+    background: transparent; 
+    border: none; 
+    color: #ff4d4d; 
+    cursor: pointer; 
+    font-size: 15px; 
+    font-weight: bold;
+    padding: 10px;
+    margin-left: 10px; /* Plusz térköz, hogy ne legyen közel az árhoz */
+    transition: color 0.2s;
+}
+
+.cart-btn-delete:hover {
+    color: #cc0000;
+}
+
+/* Kosár alja: Összegzés rész */
+.cart-footer-summary {
+    display: flex; 
+    justify-content: flex-end; 
+    align-items: center; 
+    gap: 30px; 
+    border-top: 2px solid #e2c0f2ee; 
+    padding-top: 25px;
+}
+
+.cart-total-title {
+    font-size: 22px; 
+    font-weight: bold;
+}
+
+.cart-total-amount {
+    color: rgb(87, 66, 78);
+}
+
+@media (max-width: 768px) {
+    .cart-item {
+        grid-template-columns: 1fr;
+        text-align: center;
+        justify-items: center;
+        gap: 20px;
+    }
+    .cart-item-info {
+        flex-direction: column;
+    }
+    .cart-item-total {
+        justify-content: center;
+    }
+    .cart-btn-delete {
+        margin-left: 0;
+    }
+}
+
+/* ==========================================================================
+      BOOKING FORM STYLES
+   ========================================================================== */
+
+.booking-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto;
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+
+.booking-input,
+.booking-select {
+    width: 100%;
+    padding: 12px 15px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+    color: #11080d;
+    box-sizing: border-box;
+    background-color: #fff;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.booking-input:focus,
+.booking-select:focus {
+    outline: none;
+    border-color: rgb(87, 66, 78);
+    box-shadow: 0 0 0 3px rgba(87, 66, 78, 0.15);
+}
+
+.booking-select:disabled {
+    background-color: #f1eff4;
+    color: #888;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+@media (max-width: 768px) {
+    .booking-form {
+        padding: 20px;
+        box-shadow: none; 
+    }
+}
+
+/* ==========================================================================
+    ADMIN DASHBOARD
+   ========================================================================== */
+
+.admin-message-banner {
+    background-color: #e0f7fa;
+    padding: 12px 20px;
+    border-radius: 8px;
+    color: #006064;
+    font-weight: 500;
+    margin: 0;
+}
+
+.admin-content-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 60px;
+}
+
+.admin-section {
+    border-bottom: 2px solid #f1eff4;
+    padding-bottom: 40px;
+}
+
+.admin-section:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.admin-form-box {
+    background-color: #f9f9f9;
+    padding: 30px;
+    border-radius: 12px;
+    border: 1px solid #e2c0f2ee;
+    margin-bottom: 40px;
+}
+
+.admin-form-box h3 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    color: #11080d;
+}
+
+.admin-form-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.admin-form-buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 5px;
+}
+
+.admin-product-controls {
+    padding: 15px 20px;
+    border-top: 1px solid #f1eff4;
+}
+
+.editbtn, .deletebtn {
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.editbtn {
+    background-color: #e2c0f2ee;
+    color: #11080d;
+}
+
+.editbtn:hover {
+    background-color: rgb(87, 66, 78);
+    color: #f1eff4;
+}
+
+.deletebtn {
+    background-color: #ff4d4d;
+    color: white;
+}
+
+.deletebtn:hover {
+    background-color: #cc0000;
+}
+
+.admin-orders-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.admin-order-item {
+    border: 1px solid #ccc;
+    padding: 25px;
+    border-radius: 12px;
+    background-color: #fff;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+}
+
+.admin-order-subitems {
+    margin: 15px 0;
+    padding-left: 15px;
+    border-left: 3px solid #e2c0f2ee;
+    color: #3c393f;
+    line-height: 1.6;
+}
+
+.status-text {
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 14px;
+}
+
+.status-text.pending { color: #ff9800; }
+.status-text.shipped { color: #2196f3; }
+.status-text.completed { color: #4caf50; }
+
+.admin-order-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 15px;
+    flex-wrap: wrap;
+}
+
+.status-pending-btn {
+    background-color: #ffe0b2;
+    color: #e65100;
+}
+.status-pending-btn:hover {
+    background-color: #ff9800;
+    color: #fff;
+}
+
+.status-shipped-btn {
+    background-color: #bbdefb;
+    color: #0d47a1;
+}
+.status-shipped-btn:hover {
+    background-color: #2196f3;
+    color: #fff;
+}
+
+.status-completed-btn {
+    background-color: #c8e6c9;
+    color: #1b5e20;
+}
+.status-completed-btn:hover {
+    background-color: #4caf50;
+    color: #fff;
+}
+
+.admin-appointments-list {
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.admin-appointment-row {
+    background-color: #fff;
+    border: 1px solid #ccc;
+    padding: 20px;
+    border-radius: 10px;
+    list-style: none;
+    line-height: 1.8;
+}
+
+.admin-appointment-row .deletebtn {
+    margin-top: 10px;
+    display: inline-block;
+}
+
+.admin-schedule-container {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.admin-schedule-form {
+    flex: 1;
+    min-width: 320px;
+    background-color: #f9f9f9;
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid #ccc;
+}
+
+.admin-schedule-form h3 {
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+.admin-schedule-form label {
+    font-weight: 600;
+    color: #3c393f;
+    font-size: 14px;
+    margin-bottom: -5px;
+}
+
+.admin-current-schedule-box {
+    flex: 1;
+    min-width: 320px;
+    background-color: #fff;
+    padding: 25px;
+    border: 1px solid #ccc;
+    border-radius: 12px;
+}
+
+.admin-current-schedule-box h3 {
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+.admin-schedule-row {
+    border-bottom: 1px solid #f1eff4;
+    padding-bottom: 8px;
+    margin-bottom: 8px;
+}
+
+.admin-schedule-row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+    margin-bottom: 0;
+}

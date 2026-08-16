@@ -1,0 +1,40 @@
+services:
+  # 1. AZ ADATBÁZIS KONTÉNERÜNK
+  mysql-db:
+    image: mysql:8.0
+    container_name: styleline-mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root_password  
+      MYSQL_DATABASE: webshop        
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql        
+
+  # 2. A BACKEND
+  backend:
+    build: ./backend
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=development
+    volumes:
+      - ./backend:/app
+      - /app/node_modules
+    depends_on:
+      - mysql-db                   
+
+  # 3. A FRONTEND
+  frontend:
+    build: ./frontend
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    depends_on:
+      - backend
+
+volumes:
+  mysql_data:
