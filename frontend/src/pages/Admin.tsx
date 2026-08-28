@@ -8,6 +8,7 @@ interface Product {
   name: string;
   description: string;
   price: number;
+  category?: string;
   image?: string;
 }
 
@@ -56,6 +57,7 @@ interface Schedule {
 
 export default function Admin() {
   const formRef = useRef<HTMLFormElement>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   const [products, setProducts] = useState<Product[]>([]);
   const [orders, setOrders] = useState<Order[]>([]);
@@ -66,10 +68,11 @@ export default function Admin() {
 
   const [isOrdersOpen, setIsOrdersOpen] = useState(false);
   const [isAppointmentsOpen, setIsAppointmentsOpen] = useState(false);
-  const [isScheduleOpen, setIsScheduleOpen] = useState(true); // Alapból nyitva tartjuk!
+  const [isScheduleOpen, setIsScheduleOpen] = useState(true);
 
   const [productName, setProductName] = useState("");
   const [productPrice, setProductPrice] = useState("");
+  const [productCategory, setProductCategory] = useState("care");
   const [productDesc, setProductDesc] = useState("");
   const [productFile, setProductFile] = useState<File | null>(null);
   const [editingProductId, setEditingProductId] = useState<number | null>(null);
@@ -208,12 +211,25 @@ export default function Admin() {
     }
   };
 
+  const handleCancelProductEdit = () => {
+    setEditingProductId(null);
+    setProductName("");
+    setProductPrice("");
+    setProductCategory("care");
+    setProductDesc("");
+    setProductFile(null);
+    if (fileInputRef.current) {
+      fileInputRef.current.value = "";
+    }
+  };
+
   const handleSaveProduct = async (e: React.BaseSyntheticEvent) => {
     e.preventDefault();
 
     const formData = new FormData();
     formData.append("name", productName);
     formData.append("price", productPrice);
+    formData.append("category", productCategory);
     formData.append("description", productDesc);
     if (productFile) formData.append("image", productFile);
 
@@ -232,6 +248,11 @@ export default function Admin() {
 
       setAdminMsg(data.message || "Product saved successfully!");
       await fetchProducts();
+
+      if (formRef.current) {
+        formRef.current.reset();
+      }
+
       handleCancelProductEdit();
     } catch (err) {
       console.error(err);
@@ -243,18 +264,11 @@ export default function Admin() {
     setEditingProductId(product.id);
     setProductName(product.name);
     setProductPrice(product.price.toString());
+    setProductCategory(product.category || "care");
     setProductDesc(product.description);
     if (formRef.current) {
       formRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
     }
-  };
-
-  const handleCancelProductEdit = () => {
-    setEditingProductId(null);
-    setProductName("");
-    setProductPrice("");
-    setProductDesc("");
-    setProductFile(null);
   };
 
   const handleDeleteProduct = async (id: number) => {
@@ -389,6 +403,15 @@ export default function Admin() {
                 onChange={(e) => setProductPrice(e.target.value)}
                 required
               />
+              <select
+                className="booking-select"
+                value={productCategory}
+                onChange={(e) => setProductCategory(e.target.value)}
+                required
+              >
+                <option value="care">Hair Care</option>
+                <option value="tools">Tools</option>
+              </select>
               <input
                 className="booking-input"
                 placeholder="Description"
@@ -397,6 +420,7 @@ export default function Admin() {
                 required
               />
               <input
+                ref={fileInputRef}
                 className="booking-input"
                 type="file"
                 onChange={(e) => setProductFile(e.target.files ? e.target.files[0] : null)}
@@ -431,6 +455,7 @@ export default function Admin() {
                   </div>
                   <div className="product-info">
                     <h3>{product.name}</h3>
+                    <p>Category: <strong>{product.category === 'tools' ? 'Tools' : 'Hair Care'}</strong></p>
                     <p>{product.description}</p>
                   </div>
                   <div className="product-footer admin-product-controls">
@@ -449,7 +474,7 @@ export default function Admin() {
           </div>
         </section>
 
-        {/* ÚJ FODRÁSZ HOZZÁADÁSA (KÜLÖN BLOKK) */}
+        {/* ÚJ FODRÁSZ HOZZÁADÁSA */}
         <section className="admin-section">
           <h2>Add New Hairdresser</h2>
           <form onSubmit={handleAddHairdresser} className="admin-form-box" style={{ marginTop: "15px" }}>

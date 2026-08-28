@@ -75,9 +75,10 @@ export default function App() {
           totalItems={totalItems} 
         />
 
-        <main>
+       <main>
           <Routes>
             <Route path="/" element={<Home />} />
+            <Route path="/admin" element={<Admin />} />
             <Route path="/booking" element={<Booking />} />
             
             <Route 
@@ -89,7 +90,6 @@ export default function App() {
               path="/cart" 
               element={<Cart cart={cart} setCart={setCart} />} 
             />
-            <Route path="/admin" element={<Admin />} />
           </Routes>
         </main>
 

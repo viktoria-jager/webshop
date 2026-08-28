@@ -1,13 +1,17 @@
-import { NavLink } from 'react-router-dom';
+import { NavLink, useLocation } from 'react-router-dom';
 
 interface HeaderProps {
   title: string;
   slogan: string;      
   imageBackground: string;
-  totalItems: number; // A kosárban lévő termékek száma
+  totalItems: number; 
 }
 
-export default function Header({ title, slogan, imageBackground, totalItems }: HeaderProps) {
+export default function Header({ title, slogan, imageBackground }: HeaderProps) {
+  const location = useLocation();
+  // Ellenőrizzük, hogy az admin felületen vagyunk-e
+  const isAdminPage = location.pathname.startsWith('/admin');
+
   return (
     <>
       {/* HEADER SECTION - Grid elrendezés */}
@@ -29,37 +33,39 @@ export default function Header({ title, slogan, imageBackground, totalItems }: H
 
         {/* Menüpontok */}
         <ul className="nav-menu">
-          {/* 1. HOME: Csak akkor aktív, ha pontosan a főoldalon vagyunk (end) */}
-          <li>
-            <NavLink to="/" end>Home</NavLink>
-          </li>
-          
-          {/* 2. WEBSHOP: Dropdown menüvel */}
-          <li className="dropdown">
-            <NavLink to="/webshop">Webshop</NavLink>
-            <ul className="dropdown-webshop">
-              <li><NavLink to="/webshop?category=care">Hair Care</NavLink></li>
-              <li><NavLink to="/webshop?category=tools">Tools</NavLink></li>
-            </ul>
-          </li>
-          
-          {/* 3. BOOKING: Ezt is élesítettük, mert a Booking.tsx már készen van! */}
-          <li>
-            <NavLink to="/booking">Booking</NavLink>
-          </li>
-          
-          {/* 4. ABOUT US: Átmenetileg hatástalanítva, hogy ne színeződjön be a főoldalon */}
-          <li>
-            <span className="nav-disabled">About Us</span>
-          </li>
-          
-          {/* 5. CONTACT: Átmenetileg szintén hatástalanítva */}
-          <li className="flex-right">
-            <span className="nav-disabled">Contact</span>
-          </li>
-
-         
-      
+          {isAdminPage ? (
+            /* ADMIN nézet: Csak az Admin gomb látható */
+            <li>
+              <NavLink to="/admin">Admin</NavLink>
+            </li>
+          ) : (
+            /* LÁTOGATÓI nézet: Az összes többi menüpont látható */
+            <>
+              <li>
+                <NavLink to="/" end>Home</NavLink>
+              </li>
+              
+              <li className="dropdown">
+                <NavLink to="/webshop">Webshop</NavLink>
+                <ul className="dropdown-webshop">
+                  <li><NavLink to="/webshop?category=care">Hair Care</NavLink></li>
+                  <li><NavLink to="/webshop?category=tools">Tools</NavLink></li>
+                </ul>
+              </li>
+              
+              <li>
+                <NavLink to="/booking">Booking</NavLink>
+              </li>
+              
+              <li>
+                <span className="nav-disabled">About Us</span>
+              </li>
+              
+              <li className="flex-right">
+                <span className="nav-disabled">Contact</span>
+              </li>
+            </>
+          )}
         </ul>
       </nav>
     </>

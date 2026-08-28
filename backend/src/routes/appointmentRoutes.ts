@@ -7,6 +7,7 @@ router.post("/", createAppointment);
 router.get("/", getAppointments);
 
 router.get("/availability", getAvailability);
+router.get("/slots", getAvailability);
 
 router.post("/schedule", setSchedule);
 router.get("/schedule", getSchedule);

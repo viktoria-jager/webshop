@@ -16,14 +16,14 @@ export const createProduct = async (req: Request, res: Response) => {
     console.log("BODY:", req.body);
     console.log("FILE:", req.file);
 
-    const { name, price, description } = req.body;
+    const { name, price, description, category } = req.body;
     const image = req.file?.filename;
 
     console.log("INSERTING...");
 
     const result = await db.query(
-      "INSERT INTO products (name, price, description, image) VALUES (?, ?, ?, ?)",
-      [name, price, description, image]
+      "INSERT INTO products (name, price, description, category, image) VALUES (?, ?, ?, ?, ?)",
+      [name, price, description, category || "care", image]
     );
 
     console.log("DB RESULT:", result);
@@ -35,4 +35,3 @@ export const createProduct = async (req: Request, res: Response) => {
     return res.status(500).json({ message: "Database insert failed" });
   }
 };
-
